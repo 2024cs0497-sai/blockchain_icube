@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify Document</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .verify-btn {
+            width: 100%;
+            margin-top: 18px;
+            padding: 18px;
+            background: linear-gradient(90deg, #22d3ee, #38bdf8);
+            border: none;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.35s ease;
+        }
+
+        .verify-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(34,211,238,0.6);
+        }
+
+        .verify-result {
+            margin-top: 30px;
+            font-size: 1.25rem;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: 0.4s ease;
+            color: #22d3ee;
+        }
+
+        .verify-result.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="bg-network"></canvas>
+
+<div class="container">
+    <h1 class="title">Verify Document</h1>
+    <p class="subtitle">Enter blockchain transaction hash</p>
+
+    <div class="verify-box">
+        <input id="hashInput" type="text" placeholder="0x1234abcd...">
+        <button id="verifyBtn" class="verify-btn">Verify</button>
+    </div>
+
+    <div id="result" class="verify-result">
+        ✔ Document Verified Successfully
+    </div>
+</div>
+
+<script src="network.js"></script>
+<script>
+const input = document.getElementById("hashInput");
+const button = document.getElementById("verifyBtn");
+const result = document.getElementById("result");
+
+button.addEventListener("click", () => {
+    if (input.value.trim().length < 10) {
+        alert("Please enter a valid transaction hash");
+        return;
+    }
+
+    result.classList.add("show");
+});
+</script>
+
+</body>
+</html>

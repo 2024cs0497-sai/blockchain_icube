@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="bg-network"></canvas>
+
+<div class="container">
+    <h1 class="title">User Portal</h1>
+    <p class="subtitle">Upload your document to the blockchain</p>
+
+    <div class="upload-box">
+        <label class="upload-area">
+            <input type="file" accept="application/pdf">
+            <div class="upload-icon">⬆️</div>
+            <h3>Drop PDF Here</h3>
+            <p>or click to browse</p>
+            <span>Only PDF files allowed</span>
+        </label>
+    </div>
+</div>
+
+<script src="network.js"></script>
+<script>
+const input = document.querySelector('input[type="file"]');
+input.addEventListener('change', () => {
+    document.querySelector('.upload-area h3').textContent = "File Selected ✔";
+});
+</script>
+
+</body>
+</html>
